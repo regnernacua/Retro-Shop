@@ -26,27 +26,13 @@ const server = http.createServer(async (req, res) => {
 
   const pathToResource = path.join(publicDir, cleanedUrl)
 
-  try {
-    const content = await fs.readFile(pathToResource)
-    const ext = path.extname(pathToResource)
-    const contentType = getContentType(ext)
+  const content = await fs.readFile(pathToResource)
+  const ext = path.extname(pathToResource)
+  const contentType = getContentType(ext)
 
-    res.statusCode = 200  
-    res.setHeader('Content-Type', contentType)
-    res.end(content)
-
-  } catch (err) {
-
-    // browser always asks for this — avoid crash
-    if (req.url === '/favicon.ico') {
-      res.writeHead(204)
-      return res.end()
-    }
-
-    console.log("File not found:", pathToResource)
-    res.writeHead(404)
-    res.end("404 - Not Found")
-  }
+  res.statusCode = 200  
+  res.setHeader('Content-Type', contentType)
+  res.end(content)
 })
 
 server.listen(PORT, () => console.log('connected on port 8000'))
